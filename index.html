@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #fff0f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: #ff85a2;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .caja {
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            margin: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #texto {
+            line-height: 1.6;
+            font-size: 18px;
+            white-space: pre-wrap;
+            color: #444;
+            opacity: 0; 
+        }
+
+        #boton {
+            background-color: #ff85a2;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        #boton:disabled {
+            background-color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Feliz cumpleaños mi amistad</h1>
+    </header>
+
+    <div class="caja">
+        <button id="boton">Ver mensaje</button>
+        
+        <p id="texto">Mi amistad, hoy es un día muy especial porque es tu cumpleaños y quería aprovechar para decirte que valoro muchísimo que estés en mi vida.
+
+Agradezco de verdad tu amistad y poder compartir tantos momentos contigo. Personas como tú son difíciles de encontrar y me alegra mucho que seamos amigos.
+
+Te deseo lo mejor en este nuevo año, que logres todo lo que te propongas y que pases un día excelente. De corazón espero que nuestra amistad siga creciendo y que sigamos compartiendo mucho tiempo más.
+
+Muchas felicidades hoy.</p>
+    </div>
+
+    <audio id="musica">
+        <source src="mañanitas.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const elBoton = document.getElementById('boton');
+        const elTexto = document.getElementById('texto');
+        const laMusica = document.getElementById('musica');
+
+        elBoton.onclick = function() {
+            laMusica.play();
+
+            elBoton.disabled = true;
+            elBoton.innerHTML = "Felicidades";
+
+            const mensajeOriginal = elTexto.innerHTML;
+            elTexto.innerHTML = "";
+            elTexto.style.opacity = 1;
+
+            let i = 0;
+            function escribir() {
+                if (i < mensajeOriginal.length) {
+                    elTexto.innerHTML += mensajeOriginal.charAt(i);
+                    i++;
+                    setTimeout(escribir, 50);
+                }
+            }
+            escribir();
+        };
+    </script>
+</body>
+</html>
